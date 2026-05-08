@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mundial 2026</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#070707;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header{
+      width:100%;
+      padding:18px 8%;
+      background:#0d0d0d;
+      border-bottom:1px solid #2a2a2a;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+    }
+
+    .navbar{
+      max-width:1400px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo-img{
+      width:48px;
+      height:48px;
+      border-radius:12px;
+      overflow:hidden;
+      border:1px solid #d4af37;
+      background:#151515;
+    }
+
+    .logo-img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .logo h1{
+      font-size:25px;
+      color:#d4af37;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .inicio{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:70px;
+      padding:40px 8%;
+      max-width:1400px;
+      margin:auto;
+      flex-wrap:wrap;
+    }
+
+    .texto{
+      flex:1;
+      min-width:300px;
+    }
+
+    .tag{
+      color:#d4af37;
+      font-size:14px;
+      letter-spacing:2px;
+      margin-bottom:18px;
+      font-weight:bold;
+    }
+
+    .texto h2{
+      font-size:58px;
+      line-height:1;
+      max-width:520px;
+      margin-bottom:20px;
+      font-weight:800;
+    }
+
+    .descricao{
+      color:#9a9a9a;
+      font-size:18px;
+      line-height:1.7;
+      max-width:550px;
+      margin-bottom:35px;
+    }
+
+    .btn{
+      display:inline-block;
+      background:linear-gradient(135deg,#1f9d55,#27ae60);
+      color:white;
+      padding:16px 34px;
+      border-radius:14px;
+      text-decoration:none;
+      font-size:16px;
+      font-weight:700;
+      transition:0.3s;
+      box-shadow:0 10px 30px rgba(31,157,85,0.25);
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+    }
+
+    .imagem{
+      flex:1;
+      min-width:320px;
+      display:flex;
+      justify-content:center;
+      position:relative;
+    }
+
+    .imagem::before{
+      content:'';
+      position:absolute;
+      width:350px;
+      height:350px;
+      background:#1f9d55;
+      filter:blur(140px);
+      opacity:0.15;
+      z-index:-1;
+    }
+
+    .box-img{
+      width:100%;
+      max-width:500px;
+      height:620px;
+      border-radius:24px;
+      overflow:hidden;
+      background:#0f0f0f;
+      border:1px solid #2a2a2a;
+      box-shadow:
+      0 0 50px rgba(0,0,0,0.7),
+      0 0 20px rgba(212,175,55,0.08);
+    }
+
+    .box-img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.4s;
+    }
+
+    .box-img img:hover{
+      transform:scale(1.02);
+    }
+
+    .infos{
+      width:100%;
+      max-width:1400px;
+      margin:auto;
+      padding:0 8% 90px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:#111;
+      border:1px solid #222;
+      border-radius:18px;
+      padding:30px;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      border:1px solid #d4af37;
+      transform:translateY(-4px);
+    }
+
+    .card h3{
+      color:#d4af37;
+      margin-bottom:12px;
+      font-size:20px;
+    }
+
+    .card p{
+      color:#8d8d8d;
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    footer{
+      width:100%;
+      border-top:1px solid #222;
+      padding:30px;
+      text-align:center;
+      color:#666;
+      font-size:14px;
+    }
+
+    @media(max-width:1000px){
+
+      .inicio{
+        flex-direction:column;
+        text-align:center;
+        gap:45px;
+        padding-top:50px;
+      }
+
+      .texto{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+      }
+
+      .texto h2{
+        font-size:48px;
+        max-width:700px;
+      }
+
+      .descricao{
+        max-width:650px;
+      }
+
+      .imagem{
+        width:100%;
+      }
+
+      .box-img{
+        max-width:500px;
+        width:100%;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      header{
+        padding:16px 20px;
+      }
+
+      .navbar{
+        justify-content:center;
+      }
+
+      .inicio{
+        padding:35px 20px;
+        gap:35px;
+      }
+
+      .texto h2{
+        font-size:36px;
+        line-height:1.1;
+      }
+
+      .descricao{
+        font-size:15px;
+        line-height:1.6;
+      }
+
+      .btn{
+        width:100%;
+        text-align:center;
+        padding:15px;
+      }
+
+      .box-img{
+        height:420px;
+        border-radius:18px;
+      }
+
+      .logo h1{
+        font-size:20px;
+      }
+
+      .logo-img{
+        width:42px;
+        height:42px;
+      }
+
+      .infos{
+        padding:0 20px 50px;
+        grid-template-columns:1fr;
+      }
+
+      .card{
+        padding:24px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <div class="navbar">
+
+      <div class="logo">
+
+        <div class="logo-img">
+          <img src="img/nav.png" alt="">
+        </div>
+
+        <h1>Mundial 2026</h1>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <section class="inicio">
+
+    <div class="texto">
+
+      <div class="tag">
+        ÁLBUM DIGITAL EM PDF
+      </div>
+
+      <h2>
+        Álbum completo da Copa por R$25
+      </h2>
+
+      <div class="descricao">
+        Receba o álbum diretamente no celular após a compra.
+        Arquivo em alta qualidade pronto para visualizar ou imprimir.
+      </div>
+
+      <a
+        class="btn"
+        href="https://wa.me/5518991029097?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20%C3%A1lbum%20da%20copa%20em%20PDF"
+        target="_blank"
+      >
+        Comprar no WhatsApp
+      </a>
+
+    </div>
+
+    <div class="imagem">
+
+      <div class="box-img">
+        <img src="img/prin.avif" alt="">
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="infos">
+
+    <div class="card">
+
+      <h3>Entrega imediata</h3>
+
+      <p>
+        O PDF é enviado logo após a confirmação da compra.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Alta resolução</h3>
+
+      <p>
+        Arquivo em ótima qualidade para visualizar no celular ou imprimir.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Pagamento simples</h3>
+
+      <p>
+        Compra e atendimento diretamente pelo WhatsApp.
+      </p>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © Mundial 2026
+  </footer>
+
+</body>
+
+</html>
